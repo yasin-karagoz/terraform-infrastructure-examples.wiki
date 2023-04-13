@@ -1,5 +1,5 @@
 # An Introduction to Terraform 
-
+_Terraform_ is an open-source infrastructure as code software tool that enables you to safely and predictably create, change, and improve infrastructure.
 
 ***
 ## Understand Infrastructure as Code concepts

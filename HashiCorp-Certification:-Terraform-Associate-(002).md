@@ -35,3 +35,7 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 ***
 ## Understand Terraform Cloud
+
+
+
+TO DO = add codes examples Q&A in every subject

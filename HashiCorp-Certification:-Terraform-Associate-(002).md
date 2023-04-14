@@ -2,8 +2,8 @@
 _Terraform_ is an open-source infrastructure as code software tool that enables you to safely and predictably create, change, and improve infrastructure.
 
 ***
-## Understand Infrastructure as Code concepts
-
+## Infrastructure as Code concepts
+* Infrastructure as Code (IaC) is the managing and provisioning of infrastructure through code instead of through manual processes.
 
 ***
 ## Understand Terraform's purpose

@@ -11,7 +11,7 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 ***
 ## Terraform Basics
-
+* Terraform is an immutable, declarative, Infrastructure as Code provisioning language based on Hashicorp Configuration Language, or optionally JSON.
 
 ***
 ## Use Terraform CLI

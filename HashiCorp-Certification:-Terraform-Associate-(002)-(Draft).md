@@ -39,6 +39,8 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 **terraform refresh:** Refreshes the state of the Terraform-managed infrastructure.
 
+**terraform console:** It will launch the Interactive console to evaluate and experiment with expressions.  
+
 
 ***
 ## Style Conventions

@@ -6,11 +6,11 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 * Infrastructure as Code (IaC) is the managing and provisioning of infrastructure through code instead of through manual processes.
 
 ***
-## Understand Terraform's purpose
+## Terraform's purpose
 
 
 ***
-## Understand Terraform Basics
+## Terraform Basics
 
 
 ***
@@ -40,6 +40,17 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 **terraform refresh:** Refreshes the state of the Terraform-managed infrastructure.
 
 
+***
+## Style Conventions
+* Indent two spaces for each nesting level.
+* When multiple arguments with single-line values appear on consecutive lines at the same nesting level, align their equals signs:
+
+ `ami           = "abc123"`   
+  `instance_type = "t2.micro"`
+
+* Use empty lines to separate logical groups of arguments within a block.
+
+[Click this link](https://developer.hashicorp.com/terraform/language/syntax/style) for more information
 
 ***
 ## Interact with Terraform Modules
@@ -58,7 +69,7 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 
 ***
-## Understand Terraform Cloud
+## Terraform Cloud
 
 
 

@@ -12,7 +12,12 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 ***
 ## Terraform Basics
 * Terraform is an immutable, declarative, Infrastructure as Code provisioning language based on Hashicorp Configuration Language, or optionally JSON.
-
+* Terraform uses parallelism, by default terraform apply will provision concurrently 10 resource at the same time.
+   You can adjust the parallelism setting in your Terraform configuration file
+   terraform {
+        parallelism = 20
+   }
+* Terraform is available for macOS, FreeBSD, OpenBSD, Linux, Solaris, and Windows.
 ***
 ## Use Terraform CLI
 **terraform init:** Initializes a new or existing Terraform working directory by downloading the required provider plugins and modules.
@@ -41,7 +46,32 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 **terraform console:** It will launch the Interactive console to evaluate and experiment with expressions.  
 
+* command to run the update the local name while ensuring Terraform does NOT replace the existing resource terraform state mv aws_s3_bucket.data-bucket aws_s3_bucket.prod-encrypted-data-s3-bucket. 
 
+* if you have workspaces as prod,dev, and test; if you want to create new workspace from command line terraform workspace -new stage
+
+* By default terraform destroy command will prompt the user for confirmation before proceeding.
+
+* By default, terraform init downloads plugins into a subdirectory of the working directory, .terraform/providers so that each working directory is self-contained.
+
+* The terraform plan -refresh-only command is used to create a plan whose goal is only to update the Terraform state to match any changes made to remote objects outside of Terraform.
+
+* Terraform init use cases
+
+   Adding a new provider: If you've added a new provider to your code, you'll need to run terraform init to
+   download the provider's binary and configure it.
+
+   Updating the provider configuration: If you've updated the configuration of an existing provider,
+   you'll need to run terraform init to apply the changes.
+
+   Updating the version of a provider: If you've updated the version of a provider,
+   you'll need to run terraform init to download the updated version of the provider's binary.
+
+   Adding or removing a module: If you've added or removed a module from your code,
+   you'll need to run terraform init to download the required modules and dependencies.
+
+   In short, terraform init is used to initialize a Terraform working directory, and you'll need to rerun it
+   whenever you make changes to your code that affect the providers, modules, or versions you're using.
 ***
 ## Style Conventions
 * Indent two spaces for each nesting level.
@@ -69,19 +99,56 @@ Examples: `terraform-google-vault` or `terraform-aws-ec2-instance`.
 
 ***
 ## Use the core Terraform workflow
-
+*  Terraform data blocks
+   In Terraform, data blocks are used to retrieve data from external sources, such as APIs or databases, and make
+   that data available to your Terraform configuration. With data blocks, you can use information from external
+   sources to drive your infrastructure as code, making it more dynamic and flexible.
 
 ***
 ## Implement and Maintain State
+* Each Terraform workspace uses its own state file to manage the infrastructure associated with that particular workspace.
+* The terraform state command and its subcommands can be used for various tasks related to the Terraform state.
+   Some of the tasks that can be performed using the terraform state command are:
 
+   Inspecting the Terraform state: The terraform state show subcommand can be used to display the current state
+   of a Terraform configuration. This can be useful for verifying the current state of resources managed by Terraform.
+
+   Updating the Terraform state: The terraform state mv and terraform state rm subcommands can
+   be used to move and remove resources from the Terraform state, respectively.
+
+   Pulling and pushing the Terraform state: The terraform state pull and terraform state push subcommands can be
+   used to retrieve and upload the Terraform state from and to a remote backend, respectively.
+   This is useful when multiple users or systems are working with the same Terraform configuration.
+
+   Importing resources into Terraform: The terraform state import subcommand can be used to
+   import existing resources into the Terraform state. This allows Terraform to manage resources that
+   were created outside of Terraform.
 
 ***
 ## Read, Generate, and Modify Configuration
-
+   Here are some examples of invalid variable names:
+   Names that start with a number: 1_invalid_variable_name
+   Names that contain spaces or special characters (other than underscores): invalid variable name
+   Names that contain only numbers: 12345
+   Names that are the same as Terraform reserved words, such as var, module, data, count, etc.
 
 ***
 ## Terraform Cloud
+* Terraform Enterprise offers the ability to use Terraform to deploy infrastructure in your local on-premises datacenter as well as a public cloud platform, such as AWS, Azure, or GCP.
 
+* Single Sign-On requires Terraform Cloud for Business or Terraform Enterprise.
+   It is NOT available in Terraform OSS or Terraform Cloud (free)
 
+   Sentinel is available in Terraform Cloud (Team & Governance), Terraform Enterprise,
+   and Terraform Cloud for Business. It is NOT available in Terraform OSS or Terraform Cloud (free).
+
+   Audit Logging is available in Terraform Cloud (Team & Governance), Terraform Enterprise, and
+   Terraform Cloud for Business. It is NOT available in Terraform OSS or Terraform Cloud (free).
+
+   Public Module Registry is available to users of any version of Terraform.
+
+   Workspaces are a feature of all versions of Terraform, both Terraform OSS/Cloud and all other paid versions.
+
+   https://www.datocms-assets.com/2885/1602500234-terraform-full-feature-pricing-tablev2-1.pdf
 
 TO DO = add codes examples Q&A in every subject

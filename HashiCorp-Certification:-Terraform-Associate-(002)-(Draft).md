@@ -98,6 +98,13 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 [Click this link](https://developer.hashicorp.com/terraform/language/syntax/style) for more information
 
+
+***
+## Working with Terraform Logs
+
+* TF_LOG has detailed logs that can be enabled by setting TF_LOG environment variable to any value.
+
+
 ***
 ## Interact with Terraform Modules
 **Terraform Public Module Registry**

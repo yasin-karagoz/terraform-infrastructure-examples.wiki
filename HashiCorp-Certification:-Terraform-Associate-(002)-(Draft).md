@@ -72,6 +72,20 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
    In short, terraform init is used to initialize a Terraform working directory, and you'll need to rerun it
    whenever you make changes to your code that affect the providers, modules, or versions you're using.
+
+* terraform validate command
+   checks and reports error within modules, attribute names, and value types to ensure they are valid syntactically and
+   internally consistent.
+
+* terraform import command
+   The manage the resources created manually you can use import command to import existing infrastructure into Terraform.
+
+* Terraform state rm
+   To destroy all Terraform-managed resources except for a single resource, you can use the terraform state command to
+   remove the state for the resources you want to preserve. This effectively tells Terraform that those
+   resources no longer exist, so it will not attempt to destroy them when you run terraform destroy.
+* Terraform list start with 0 and 1,2,3 ... go on so if terraform is calling list 2, it actually calls list 3.
+
 ***
 ## Style Conventions
 * Indent two spaces for each nesting level.
@@ -97,12 +111,26 @@ Examples: `terraform-google-vault` or `terraform-aws-ec2-instance`.
 * **Standard module structure.** The module must adhere to the [standard module structure](https://developer.hashicorp.com/terraform/language/modules/develop#standard-module-structure). This allows the registry to inspect your module and generate documentation, track resource usage, parse submodules and examples, and more.
 * **x.y.z tags for releases.** The registry uses tags to identify module versions. Release tag names must be a [semantic version](http://semver.org/), which can optionally be prefixed with a v. For example, v1.0.4 and 0.9.2. To publish a module initially, at least one release tag must be present. Tags that don't look like version numbers are ignored.
 
+
+You can use modules from a private registry, like the one provided by Terraform Cloud. Private registry modules
+   have source strings of the form <HOSTNAME>/<NAMESPACE>/<NAME>/<PROVIDER>. This is the same format as the public
+   registry, but with an added hostname prefix.
 ***
 ## Use the core Terraform workflow
 *  Terraform data blocks
    In Terraform, data blocks are used to retrieve data from external sources, such as APIs or databases, and make
    that data available to your Terraform configuration. With data blocks, you can use information from external
    sources to drive your infrastructure as code, making it more dynamic and flexible.
+
+In a required_version parameter in Terraform, the tilde (~) symbol followed by the
+   greater than symbol (>) specifies a "compatible with" version constraint.
+   For example, if your Terraform configuration specifies required_version = "~> 1.12.0",
+   Terraform will accept any version of Terraform 1.12 that is greater than or equal to version 1.12.0 and less than 1.13.0.
+
+required version parameter in a terraform block is used to specify the minimum version of Terraform that is required
+   that is a required to run the configuration.
+
+An alias meta-argument is used when using the same provider with different configurations for different resources.
 
 ***
 ## Implement and Maintain State
@@ -131,6 +159,19 @@ Examples: `terraform-google-vault` or `terraform-aws-ec2-instance`.
    Names that contain spaces or special characters (other than underscores): invalid variable name
    Names that contain only numbers: 12345
    Names that are the same as Terraform reserved words, such as var, module, data, count, etc.
+
+In Terraform you can use a list of strings variable to store multiple string values and reference those values in
+   your terraform configuration
+   * Define the variable= to define a list of strings variable in Terraform, you need to specify the type as list(string)
+   variable "foo_list" {
+        type = list(string)
+   }
+
+   * Assign values to the variable: You can assign values to a list strings variable in your configuration
+   variable "foo_list" {
+    type = list(string)
+    default = ["string1", "string2", "string3"]
+   }
 
 ***
 ## Terraform Cloud

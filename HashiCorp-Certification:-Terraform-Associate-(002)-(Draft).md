@@ -7,7 +7,13 @@ _Terraform_ is an open-source infrastructure as code software tool that enables 
 
 ***
 ## Terraform's purpose
+* Terraform is an IAC tool, used primarily by DevOps teams to automate various infrastructure tasks. The provisioning of cloud resources, for instance, is one of the main use cases of Terraform. It's a cloud-agnostic, open-source provisioning tool written in the Go language and created by HashiCorp.
 
+* Using Terraform has several advantages over manually managing your infrastructure:
+- Terraform can manage infrastructure on multiple cloud platforms.
+- The human-readable configuration language helps you write infrastructure code quickly.
+- Terraform's state allows you to track resource changes throughout your deployments.
+- You can commit your configurations to version control to safely collaborate on infrastructure.
 
 ***
 ## Terraform Basics

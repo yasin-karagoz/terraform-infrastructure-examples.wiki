@@ -206,3 +206,5 @@ In Terraform you can use a list of strings variable to store multiple string val
    https://www.datocms-assets.com/2885/1602500234-terraform-full-feature-pricing-tablev2-1.pdf
 
 TO DO = add codes examples Q&A in every subject
+
+TO DO = create vault example https://developer.hashicorp.com/vault/tutorials/getting-started/getting-started-intro
